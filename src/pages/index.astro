@@ -17,6 +17,7 @@ import pThebe from '../assets/p-thebe.png';
 import pMeander from '../assets/p-meander.png';
 import pVoorzorg from '../assets/p-voorzorg.png';
 import pTzorg from '../assets/p-tzorg.png';
+import pZorghulp from '../assets/p-zorghulp.png';
 
 // Opbouw (verbeterplan 14-10-2026): hero, vertrouwensstrook, diensten, maak kennis met Paul, werkwijze, reviews,
 // vragen, afspraak en contact. Elk onderwerp staat er een keer; teksten uit hun eigen site, folder en Google-reviews.
@@ -41,6 +42,7 @@ const partners = [
   { src: pMeander, alt: 'Meander eXtra' },
   { src: pVoorzorg, alt: 'Voorzorg' },
   { src: pTzorg, alt: 'Tzorg' },
+  { src: pZorghulp, alt: 'Zorghulp', h: 'h-11 md:h-12' },
 ];
 
 const sterren = [1, 2, 3, 4, 5];
@@ -110,7 +112,7 @@ const sterren = [1, 2, 3, 4, 5];
           <div class="logoband-spoor">
             {[0, 1].map((k) => (
               <ul class="logoband-set" aria-hidden={k === 1 ? 'true' : undefined}>
-                {partners.map((p) => <li><Image src={p.src} alt={k === 1 ? '' : p.alt} widths={[200]} sizes="110px" class="h-9 w-auto max-w-[7rem] object-contain md:h-10" /></li>)}
+                {partners.map((p) => <li><Image src={p.src} alt={k === 1 ? '' : p.alt} widths={[200]} sizes="110px" class:list={["w-auto max-w-[7rem] object-contain", p.h ?? "h-9 md:h-10"]} /></li>)}
               </ul>
             ))}
           </div>
